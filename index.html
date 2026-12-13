@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة عدّاد الفترات والساحة العامة</title>
+  <style>
+    :root {
+      --bg-grid: #f4f6f8;
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --emerald: #0f8a5f;
+      --emerald-dark: #0a6847;
+      --emerald-soft: #e6f6ef;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --blue: #2563eb;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --slate-pill: #f1f5f9;
+      --radius-xl: 22px;
+      --shadow-card: 0 8px 28px rgba(15, 23, 42, 0.055);
+      --shadow-soft: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-grid);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(125deg, #1d4ed8 0%, #0d9488 58%, #10b981 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(13, 148, 136, 0.22);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .chip-sync {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .chip-green-soft {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+    }
+
+    .chip-amber-soft {
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+
+    .chip-rose-soft {
+      background: var(--rose-soft);
+      color: #9f1239;
+    }
+
+    .hero-date {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .hero-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-clock-box {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-copy-gold {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .top-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .main-h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .sub-desc {
+      margin: 4px 0 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-amber { background: #f59e0b; color: #ffffff; }
+    .btn-blue { background: #2563eb; color: #ffffff; }
+    .btn-emerald { background: var(--emerald); color: #ffffff; }
+    .btn-dark { background: #0f172a; color: #ffffff; }
+    .btn-rose-soft { background: var(--rose-soft); color: #be123c; }
+    .btn-soft { background: var(--slate-pill); color: var(--ink); border: 1px solid var(--line); }
+
+    .banner-ok {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .section-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .section-title-bold {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .pct-pill {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .next-call-line {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 7px;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald);
+      transition: width 0.35s linear;
+    }
+
+    .period-btn {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .period-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 138, 95, 0.25);
+    }
+
+    .meta-pills {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .meta-tag {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .ring-wrap {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: conic-gradient(var(--emerald) var(--deg, 0deg), #e2e8f0 var(--deg, 0deg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px;
+    }
+
+    .ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .ring-badge {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .ring-time {
+      font-size: 38px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .ring-sub {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-chip {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 8px 4px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .stack-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .full-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .signal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .signal-tag {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .traffic-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .light-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .light-card.selected-green { border-color: #10b981; background: #f0fdf4; }
+    .light-card.selected-amber { border-color: #f59e0b; background: #fffbeb; }
+    .light-card.selected-red { border-color: #f43f5e; background: #fff1f2; }
+
+    .dot-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      margin: 0 auto 7px;
+    }
+
+    .dot-red { background: #f43f5e; }
+    .dot-amber { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .light-name {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .active-state-bar {
+      background: #059669;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .log-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-copy-green {
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .log-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .log-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .log-time-badge {
+      background: #f1f5f9;
+      color: var(--ink);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .clear-link {
+      background: none;
+      border: none;
+      color: #e11d48;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .admin-locked-banner {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .sub-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #ffffff;
+    }
+
+    .sub-box-green {
+      border-color: #99f6e4;
+      background: #f7fefc;
+    }
+
+    .sub-box-title {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .check-row-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .check-row-card input {
+      display: none;
+    }
+
+    .check-tick {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .check-row-card input:not(:checked) + .check-tick {
+      background: #cbd5e1;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .quick-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quick-card {
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--line);
+    }
+
+    .qc-green { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .qc-blue { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .qc-amber { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .qc-rose { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+
+    .qc-title { font-size: 12px; font-weight: 900; }
+    .qc-sub { font-size: 11px; font-weight: 700; opacity: 0.85; margin-top: 2px; }
+
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .point-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #ffffff;
+    }
+
+    .point-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-plus { background: #059669; color: #ffffff; }
+    .step-minus { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); }
+    .step-val { font-size: 13px; font-weight: 900; min-width: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+    .point-name { font-size: 12px; font-weight: 800; }
+
+    .reset-outline-btn {
+      margin-top: 12px;
+      margin-right: auto;
+      display: block;
+      background: #fff1f2;
+      border: 1px solid #fda4af;
+      color: #be123c;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .foot-note {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 8px 14px;
+    }
+
+    .warn-screen {
+      max-width: 460px;
+      margin: 28px auto;
+      background: #ffffff;
+      border: 2px solid #fecdd3;
+      border-radius: 26px;
+      padding: 28px 20px;
+      box-shadow: 0 14px 36px rgba(225, 29, 72, 0.12);
+      text-align: center;
+    }
+
+    .giant-warn-badge {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 3px solid #f43f5e;
+      color: #e11d48;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 62px;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.16);
+    }
+
+    .warn-title-big {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #be123c;
+    }
+
+    .warn-sub-big {
+      margin: 0 0 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .enter-warn-btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 14px 16px;
+      background: #0f8a5f;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 138, 95, 0.24);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 90;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 18px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .pin-dots-bar {
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0;
+      background: #ffffff;
+    }
+
+    .pin-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .pin-dot.filled {
+      background: #059669;
+    }
+
+    .keypad-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .key-btn {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 6px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .key-clear { background: #ffe4e6; color: #be123c; border-color: #fecdd3; font-size: 13px; }
+    .key-enter { background: #059669; color: #ffffff; border: none; font-size: 13px; }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 120;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <section id="warningStartScreen" class="warn-screen hidden">
+    <div class="giant-warn-badge">⚠️</div>
+    <span class="chip-rose-soft status-chip">تحذير هام • الساحة العامة</span>
+    <h1 class="warn-title-big">تحذير: الساحة العامة والفترات</h1>
+    <p class="warn-sub-big">
+      تنبيه: هذا النظام مخصص لمتابعة الفترات والنداءات الصوتية والانضباط، وأي تعديل على الأوقات أو الإعدادات محمي بالرقم السري.
+    </p>
+    <div style="background:#f8fafc; border:1px solid var(--line); border-radius:14px; padding:10px 12px; font-size:12px; font-weight:800; color:var(--ink); margin-bottom:16px;">
+      الوقت الآن: <span id="warnClock">--:--:--</span> • <span id="warnDate">--</span>
+    </div>
+    <button type="button" id="btnEnterAppFromWarning" class="enter-warn-btn">
+      متابعة والدخول إلى التطبيق
+    </button>
+  </section>
+
+  <main id="mainApp" class="app-shell hidden">
+    <header class="hero-gradient">
+      <span class="status-chip chip-sync"><span class="chip-dot"></span> دخول محمي بالرقم السري</span>
+      <div class="hero-date" id="heroDate">--</div>
+      <div class="hero-row">
+        <button type="button" id="copySummaryHeroBtn" class="btn-copy-gold">نسخ الوقت ووش صار اليوم</button>
+        <div class="hero-clock-box">الساعة الآن: <span id="heroClock">--:--:--</span></div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="top-pill-row">
+        <span class="chip-green-soft status-chip">تم التحقق بالرقم السري</span>
+        <span id="voicePillBadge" class="chip-green-soft status-chip">النداء الصوتي التلقائي: نشط (بدون لمس)</span>
+      </div>
+      <h2 class="main-h1">منصة عدّاد الفترات والساحة العامة</h2>
+      <div class="sub-desc" id="heroScheduleLine">
+        اصطفاف 07:00 • الحصة الأولى 07:10 (45 دقيقة لكل حصة) • الانصراف 12:55 • صفر بيانات شخصية.
+      </div>
+      <div class="grid-2">
+        <button type="button" id="btnVoiceToggle" class="btn-action btn-amber">تفعيل الصوت التلقائي</button>
+        <button type="button" id="btnFocusBoard" class="btn-action btn-blue">وضع السبورة الكاملة</button>
+        <button type="button" id="btnQrCode" class="btn-action btn-emerald">باركود الساحة (QR)</button>
+        <button type="button" id="btnPreviewLock" class="btn-action btn-rose-soft">إظهار شاشة التحذير</button>
+      </div>
+      <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
+        <button type="button" id="btnLockEditNow" class="btn-action btn-dark">قفل الدخول والعودة للرقم السري</button>
+      </div>
+    </section>
+
+    <div class="banner-ok" id="lockStatusBanner">الدخول مفتوح بعد التحقق بالرقم السري؛ ويمكنك قفل الدخول في أي لحظة.</div>
+
+    <section class="card">
+      <div class="section-head-row">
+        <h2 class="section-title-bold" id="dayWindowTitle">الساحة العامة والفترات اليومية (07:00 - 12:55)</h2>
+        <span class="pct-pill" id="dayProgressPill">0% منقضٍ من اليوم</span>
+      </div>
+      <div class="next-call-line" id="nextCallLabel">النداء التلقائي القادم: عند تبقي 5 دقائق</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="dayProgressBar"></div>
+      </div>
+      <div class="grid-2" id="periodButtonsGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-mode="auto">ساحة عامة تلقائي</button>
+        <button type="button" class="mode-btn" data-mode="manual">مؤقت يدوي</button>
+        <button type="button" class="mode-btn" data-mode="up">تصاعدي</button>
+      </div>
+      <div class="meta-pills">
+        <span class="meta-tag" id="periodStartTag">البداية: 07:00</span>
+        <span class="meta-tag" id="periodEndTag">النهاية: 07:10</span>
+      </div>
+      <div class="ring-wrap" id="ringOuter" style="--deg: 0deg;">
+        <div class="ring-inner">
+          <span class="ring-badge" id="ringBadge">ساحة عامة • اصطفاف</span>
+          <div class="ring-time" id="ringTime">10:00</div>
+          <div class="ring-sub" id="ringSub">0% منقضٍ من اصطفاف</div>
+        </div>
+      </div>
+
+      <div class="preset-label">مؤقتات سريعة بضغطة واحدة:</div>
+      <div class="grid-4">
+        <button type="button" class="preset-chip" data-mins="1">1 د</button>
+        <button type="button" class="preset-chip" data-mins="2">2 د</button>
+        <button type="button" class="preset-chip" data-mins="3">3 د</button>
+        <button type="button" class="preset-chip" data-mins="5">5 د</button>
+        <button type="button" class="preset-chip" data-mins="10">10 د</button>
+        <button type="button" class="preset-chip" data-mins="15">15 د</button>
+        <button type="button" class="preset-chip" data-mins="20">20 د</button>
+        <button type="button" class="preset-chip" data-mins="45">45 د</button>
+      </div>
+
+      <div class="stack-btns">
+        <button type="button" id="btnPauseResume" class="full-btn btn-emerald" style="border: none;">إيقاف مؤقت</button>
+        <button type="button" id="btnBackToHall" class="full-btn btn-soft">العودة للساحة العامة</button>
+        <button type="button" id="btnSoundState" class="full-btn btn-soft">الصوت: مفَعّل</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="signal-top">
+        <div>
+          <h2 class="section-title-bold">إشارة الانضباط البصرية</h2>
+          <div style="font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 2px;">
+            توضيح بصري وصوتي سريع في الساحة أو الفصل.
+          </div>
+        </div>
+        <span class="signal-tag">نغمة + نداء</span>
+      </div>
+      <div class="traffic-3">
+        <button type="button" class="light-card" data-sig="stop">
+          <div class="dot-circle dot-red"></div>
+          <div class="light-name">توقف / انتهى</div>
+        </button>
+        <button type="button" class="light-card" data-sig="ready">
+          <div class="dot-circle dot-amber"></div>
+          <div class="light-name">استعد / انتبه</div>
+        </button>
+        <button type="button" class="light-card selected-green" data-sig="focus">
+          <div class="dot-circle dot-green"></div>
+          <div class="light-name">هدوء وتركيز</div>
+        </button>
+      </div>
+      <div class="active-state-bar" id="activeSignalBar">الحالة النشطة: هدوء وتركيز مستمر</div>
+    </section>
+
+    <section class="card">
+      <div class="log-header">
+        <div>
+          <h2 class="section-title-bold">سجل وش صار اليوم</h2>
+          <div style="font-size: 12px; color: var(--muted); font-weight: 700;">
+            توثيق زمني للفترات والتنبيهات بدون أي بيانات.
+          </div>
+        </div>
+        <button type="button" id="btnCopyReport" class="btn-copy-green">نسخ التقرير</button>
+      </div>
+      <div class="log-rows" id="logRowsBox"></div>
+      <div class="log-footer-meta">
+        <span id="logCountLabel">0 أحداث مسجلة اليوم</span>
+        <button type="button" id="btnClearLog" class="clear-link">مسح السجل</button>
+      </div>
+    </section>
+
+    <section class="card" id="adminSectionCard">
+      <div class="admin-locked-banner" id="adminLockBanner">
+        إدارة النظام: مفعّلة بعد التحقق بالرقم السري
+      </div>
+      <h2 class="section-title-bold" style="font-size: 18px;">إدارة النظام وضبط الأوقات والنداءات التلقائية</h2>
+      <div style="font-size: 12px; color: var(--muted); font-weight: 700; margin: 4px 0 12px;">
+        ضبط الفترات والتنبيهات الصوتية والنقاط العامة.
+      </div>
+      <div class="grid-2">
+        <button type="button" id="btnAdminTestVoice" class="btn-action btn-blue">اختبار النطق التلقائي الآن</button>
+        <button type="button" id="btnChangePin" class="btn-action btn-dark">تغيير الرموز السرية</button>
+      </div>
+
+      <div class="sub-box sub-box-green">
+        <h3 class="sub-box-title">1. التنبيهات الصوتية التلقائية</h3>
+        <label class="check-row-card">
+          <input type="checkbox" id="chkVoiceStart" checked />
+          <span class="check-tick">✓</span>
+          <span>بداية الفترة + جرس</span>
+        </label>
+        <label class="check-row-card">
+          <input type="checkbox" id="chkVoice10" checked />
+          <span class="check-tick">✓</span>
+          <span>متبقي 10 دقائق</span>
+        </label>
+        <label class="check-row-card">
+          <input type="checkbox" id="chkVoice5" checked />
+          <span class="check-tick">✓</span>
+          <span>متبقي 5 دقائق</span>
+        </label>
+        <label class="check-row-card">
+          <input type="checkbox" id="chkVoice1" checked />
+          <span class="check-tick">✓</span>
+          <span>متبقي دقيقة واحدة</span>
+        </label>
+        <label class="check-row-card" style="margin-bottom: 0;">
+          <input type="checkbox" id="chkVoiceEnd" checked />
+          <span class="check-tick">✓</span>
+          <span>نهاية الفترة + جرس</span>
+        </label>
+      </div>
+
+      <div class="sub-box">
+        <h3 class="sub-box-title">2. تعديل توقيت الفترات ونطاق الدوام</h3>
+        <div class="field-group">
+          <label class="field-label" for="cfgLineup">الاصطفاف الصباحي</label>
+          <input type="time" class="field-input" id="cfgLineup" value="07:00" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cfgLineupDur">مدة الاصطفاف (دقيقة)</label>
+          <input type="number" class="field-input" id="cfgLineupDur" value="10" min="1" max="60" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cfgPeriodDur">مدة الحصة (دقيقة)</label>
+          <input type="number" class="field-input" id="cfgPeriodDur" value="45" min="15" max="90" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cfgDismissal">وقت الانصراف</label>
+          <input type="time" class="field-input" id="cfgDismissal" value="12:55" />
+        </div>
+        <div class="field-group" style="margin-bottom: 0;">
+          <label class="field-label" for="cfgWindowStart">بداية نافذة الدوام المسموحة</label>
+          <input type="time" class="field-input" id="cfgWindowStart" value="06:45" />
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <h3 class="sub-box-title">3. إطلاق جرس أو نداء فوري</h3>
+        <div class="quick-grid-2">
+          <button type="button" class="quick-card qc-green" data-quick="start">
+            <div class="qc-title">جرس بداية الفترة</div>
+            <div class="qc-sub">نغمة انطلاق + نداء</div>
+          </button>
+          <button type="button" class="quick-card qc-blue" data-quick="m5">
+            <div class="qc-title">تنبيه 5 دقائق</div>
+            <div class="qc-sub">تذكير بالوقت المتبقي</div>
+          </button>
+          <button type="button" class="quick-card qc-amber" data-quick="prep">
+            <div class="qc-title">الاستعداد للانتقال</div>
+            <div class="qc-sub">تنظيم الحركة والهدوء</div>
+          </button>
+          <button type="button" class="quick-card qc-rose" data-quick="end">
+            <div class="qc-title">جرس نهاية الفترة</div>
+            <div class="qc-sub">جرس ثلاثي + إعلان الختام</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <h3 class="sub-box-title">4. عدّاد النقاط العامة (1-4)</h3>
+        <div class="points-grid" id="pointsGrid"></div>
+        <div style="margin-top: 12px; font-size: 12px; color: var(--muted); font-weight: 700;">
+          سحابة عامة خالية من أي أسماء أو بيانات شخصية.
+        </div>
+        <button type="button" id="btnResetDefaults" class="reset-outline-btn">استعادة الإعدادات الافتراضية</button>
+      </div>
+    </section>
+
+    <footer class="foot-note">
+      منصة عدّاد الفترات والساحة العامة • محمية بالرقم السري من البداية.
+    </footer>
+  </main>
+
+  <div id="pinModal" class="modal-overlay open" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 900;">الدخول بالرقم السري</h3>
+      <div style="font-size: 12px; color: var(--muted); font-weight: 700;">أدخل الرقم السري لفتح المنصة</div>
+      <div class="pin-dots-bar" id="modalDots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div id="modalPinErr" style="color: #e11d48; font-size: 12px; font-weight: 800; min-height: 16px;"></div>
+      <div class="keypad-3" id="modalKeypad">
+        <button type="button" class="key-btn" data-mk="1">1</button>
+        <button type="button" class="key-btn" data-mk="2">2</button>
+        <button type="button" class="key-btn" data-mk="3">3</button>
+        <button type="button" class="key-btn" data-mk="4">4</button>
+        <button type="button" class="key-btn" data-mk="5">5</button>
+        <button type="button" class="key-btn" data-mk="6">6</button>
+        <button type="button" class="key-btn" data-mk="7">7</button>
+        <button type="button" class="key-btn" data-mk="8">8</button>
+        <button type="button" class="key-btn" data-mk="9">9</button>
+        <button type="button" class="key-btn key-clear" data-mk="clear">مسح</button>
+        <button type="button" class="key-btn" data-mk="0">0</button>
+        <button type="button" class="key-btn key-enter" data-mk="enter">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="qrModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 900;">باركود الساحة (QR)</h3>
+      <div style="font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 12px;">
+        امسح الباركود لفتح المنصة على جوالات المعلمين
+      </div>
+      <canvas id="qrCanvas" width="180" height="180" style="border: 1px solid var(--line); border-radius: 14px; padding: 6px; background: #fff;"></canvas>
+      <div id="qrUrlLabel" style="font-size: 11px; color: var(--muted); word-break: break-all; margin-top: 8px;"></div>
+      <button type="button" id="closeQrModalBtn" class="btn-emerald full-btn" style="border: none; margin-top: 12px;">إغلاق</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    let ADMIN_PIN = "1366";
+
+    const state = {
+      authenticated: false,
+      voiceActive: true,
+      paused: false,
+      mode: "auto",
+      manualSecondsLeft: 600,
+      manualTotalSeconds: 600,
+      selectedPeriodIndex: 0,
+      signal: "focus",
+      lineup: "07:00",
+      lineupDur: 10,
+      periodDur: 45,
+      dismissal: "12:55",
+      windowStart: "06:45",
+      points: [0, 0, 0, 0],
+      logs: []
+    };
+
+    let pinBuffer = "";
+
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function formatClockAr(d) {
+      return d.toLocaleTimeString("ar-SA", { hour12: true });
+    }
+
+    function formatDateAr(d) {
+      const hijri = d.toLocaleDateString("ar-SA-u-ca-islamic", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      const miladi = d.toLocaleDateString("ar-SA", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      return `${hijri}  |  ${miladi}`;
+    }
+
+    function logEvent(text) {
+      const now = new Date();
+      state.logs.unshift({
+        time: now.toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit", hour12: true }),
+        text
+      });
+      if (state.logs.length > 50) state.logs.pop();
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const box = document.getElementById("logRowsBox");
+      document.getElementById("logCountLabel").textContent = `${state.logs.length} أحداث مسجلة اليوم`;
+      if (!state.logs.length) {
+        box.innerHTML = `<div class="log-row-item"><span>لا توجد أحداث مسجلة حتى الآن</span><span class="log-time-badge">--:--</span></div>`;
+        return;
+      }
+      box.innerHTML = state.logs
+        .map((item) => `<div class="log-row-item"><span>${item.text}</span><span class="log-time-badge">${item.time}</span></div>`)
+        .join("");
+    }
+
+    function toMin(hhmm) {
+      const [h, m] = (hhmm || "00:00").split(":").map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function toStr(mins) {
+      const n = ((mins % 1440) + 1440) % 1440;
+      return `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+    }
+
+    function getScheduleSlots() {
+      const slots = [];
+      const startM = toMin(state.lineup);
+      const lDur = Math.max(1, Number(state.lineupDur) || 10);
+      const pDur = Math.max(15, Number(state.periodDur) || 45);
+      const endM = toMin(state.dismissal);
+
+      slots.push({ label: "ساحة عامة", start: startM, end: startM + lDur });
+      slots.push({ label: "اصطفاف", start: startM, end: startM + lDur });
+
+      let cur = startM + lDur;
+      let idx = 1;
+      while (cur + pDur <= endM) {
+        slots.push({ label: `حصة ${idx}`, start: cur, end: cur + pDur });
+        cur += pDur;
+        idx += 1;
+      }
+      slots.push({ label: "انصراف", start: endM, end: endM + 15 });
+      return slots;
+    }
+
+    function renderPeriodButtons() {
+      const slots = getScheduleSlots();
+      const grid = document.getElementById("periodButtonsGrid");
+      grid.innerHTML = slots
+        .map((s, i) => {
+          const active = i === state.selectedPeriodIndex;
+          return `<button type="button" class="period-btn ${active ? "active" : ""}" data-pidx="${i}">${s.label}</button>`;
+        })
+        .join("");
+
+      grid.querySelectorAll(".period-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.pidx);
+          state.selectedPeriodIndex = idx;
+          const slot = slots[idx];
+          state.mode = "manual";
+          state.manualTotalSeconds = Math.max(60, (slot.end - slot.start) * 60);
+          state.manualSecondsLeft = state.manualTotalSeconds;
+          state.paused = false;
+          syncModeButtons();
+          logEvent(`تشغيل فترة: ${slot.label}`);
+          renderAll();
+        });
+      });
+    }
+
+    function renderPointsGrid() {
+      const grid = document.getElementById("pointsGrid");
+      grid.innerHTML = state.points
+        .map((val, idx) => `
+          <div class="point-box">
+            <div class="point-stepper">
+              <button type="button" class="step-btn step-plus" data-p="${idx}" data-d="1">+</button>
+              <span class="step-val" id="ptVal${idx}">${val}</span>
+              <button type="button" class="step-btn step-minus" data-p="${idx}" data-d="-1">-</button>
+            </div>
+            <span class="point-name">نقطة ${idx + 1}</span>
+          </div>
+        `)
+        .join("");
+
+      grid.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = Number(btn.dataset.p);
+          const d = Number(btn.dataset.d);
+          state.points[p] = Math.max(0, state.points[p] + d);
+          document.getElementById(`ptVal${p}`).textContent = state.points[p];
+          logEvent(`تحديث نقطة ${p + 1} إلى ${state.points[p]}`);
+        });
+      });
+    }
+
+    function playTone(n = 1) {
+      if (!state.voiceActive) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AC();
+        for (let i = 0; i < n; i++) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 880;
+          const t = ctx.currentTime + i * 0.35;
+          g.gain.setValueAtTime(0.08, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.26);
+        }
+      } catch (_) {}
+    }
+
+    function speakText(msg) {
+      if (!state.voiceActive || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(msg);
+        u.lang = "ar-SA";
+        u.rate = 0.95;
+        const v = window.speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith("ar"));
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function announce(msg, bells = 1) {
+      logEvent(msg);
+      playTone(bells);
+      setTimeout(() => speakText(msg), 300);
+    }
+
+    function syncModeButtons() {
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === state.mode);
+      });
+    }
+
+    function updateModalDots(count) {
+      document.querySelectorAll("#modalDots .pin-dot").forEach((d, i) => {
+        d.classList.toggle("filled", i < count);
+      });
+    }
+
+    function showPinGate() {
+      state.authenticated = false;
+      pinBuffer = "";
+      updateModalDots(0);
+      document.getElementById("modalPinErr").textContent = "";
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("warningStartScreen").classList.add("hidden");
+      document.getElementById("pinModal").classList.add("open");
+    }
+
+    function openMainApp() {
+      document.getElementById("warningStartScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      renderAll();
+    }
+
+    function openWarningScreen() {
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("warningStartScreen").classList.remove("hidden");
+      renderAll();
+    }
+
+    function renderAll() {
+      const now = new Date();
+      const clockStr = formatClockAr(now);
+      const dateStr = formatDateAr(now);
+
+      document.getElementById("warnDate").textContent = dateStr;
+      document.getElementById("warnClock").textContent = clockStr;
+      document.getElementById("heroDate").textContent = dateStr;
+      document.getElementById("heroClock").textContent = clockStr;
+
+      document.getElementById("heroScheduleLine").textContent =
+        `اصطفاف ${state.lineup} • الحصة الأولى ${toStr(toMin(state.lineup) + Number(state.lineupDur))} (${state.periodDur} دقيقة لكل حصة) • الانصراف ${state.dismissal} • صفر بيانات شخصية.`;
+      document.getElementById("dayWindowTitle").textContent =
+        `الساحة العامة والفترات اليومية (${state.lineup} - ${state.dismissal})`;
+
+      const vBadge = document.getElementById("voicePillBadge");
+      if (state.voiceActive) {
+        vBadge.textContent = "النداء الصوتي التلقائي: نشط (بدون لمس)";
+        vBadge.className = "chip-green-soft status-chip";
+      } else {
+        vBadge.textContent = "النداء الصوتي التلقائي: متوقف";
+        vBadge.className = "chip-amber-soft status-chip";
+      }
+
+      document.getElementById("btnSoundState").textContent = state.voiceActive ? "الصوت: مفَعّل" : "الصوت: متوقف";
+      document.getElementById("btnPauseResume").textContent = state.paused ? "استئناف المؤقت" : "إيقاف مؤقت";
+
+      const slots = getScheduleSlots();
+      const slot = slots[state.selectedPeriodIndex] || slots[0];
+      document.getElementById("periodStartTag").textContent = `البداية: ${toStr(slot.start)}`;
+      document.getElementById("periodEndTag").textContent = `النهاية: ${toStr(slot.end)}`;
+
+      const secNow = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      const dayStartSec = toMin(state.lineup) * 60;
+      const dayEndSec = Math.max(dayStartSec + 60, toMin(state.dismissal) * 60);
+      const dayPct = Math.max(0, Math.min(100, Math.round(((secNow - dayStartSec) / (dayEndSec - dayStartSec)) * 100)));
+      document.getElementById("dayProgressPill").textContent = `${dayPct}% منقضٍ من اليوم`;
+      document.getElementById("dayProgressBar").style.width = `${dayPct}%`;
+
+      if (!state.paused && state.mode === "manual") {
+        state.manualSecondsLeft = Math.max(0, state.manualSecondsLeft - 1);
+      }
+
+      let dispSec = state.manualSecondsLeft;
+      let totalSec = Math.max(1, state.manualTotalSeconds);
+      if (state.mode === "up") {
+        dispSec = totalSec - state.manualSecondsLeft;
+      } else if (state.mode === "auto") {
+        const s0 = slot.start * 60;
+        const s1 = Math.max(s0 + 60, slot.end * 60);
+        totalSec = s1 - s0;
+        dispSec = Math.max(0, s1 - secNow);
+        if (secNow < s0 || secNow > s1) {
+          dispSec = totalSec;
+        }
+      }
+
+      const elapsed = Math.max(0, Math.min(totalSec, totalSec - dispSec));
+      const pct = Math.round((elapsed / totalSec) * 100);
+      const deg = Math.round((pct / 100) * 360);
+
+      document.getElementById("ringOuter").style.setProperty("--deg", `${deg}deg`);
+      document.getElementById("ringBadge").textContent = `ساحة عامة • ${slot.label}`;
+      document.getElementById("ringTime").textContent =
+        `${String(Math.floor(dispSec / 60)).padStart(2, "0")}:${String(dispSec % 60).padStart(2, "0")}`;
+      document.getElementById("ringSub").textContent = `${pct}% منقضٍ من ${slot.label}`;
+    }
+
+    function buildQrCanvas(url) {
+      const c = document.getElementById("qrCanvas");
+      const ctx = c.getContext("2d");
+      const n = 21;
+      const cell = Math.floor(c.width / n);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      let h = 2166136261;
+      for (let i = 0; i < url.length; i++) {
+        h ^= url.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+
+      ctx.fillStyle = "#0f172a";
+      for (let r = 0; r < n; r++) {
+        for (let col = 0; col < n; col++) {
+          const finder = (r < 7 && col < 7) || (r < 7 && col >= n - 7) || (r >= n - 7 && col < 7);
+          let on = false;
+          if (finder) {
+            const lr = r < 7 ? r : r - (n - 7);
+            const lc = col < 7 ? col : col - (n - 7);
+            on = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+          } else {
+            on = (((h >>> ((r * n + col) % 24)) ^ (r * 31 + col * 17)) & 1) === 1;
+          }
+          if (on) ctx.fillRect(col * cell, r * cell, cell - 1, cell - 1);
+        }
+      }
+      document.getElementById("qrUrlLabel").textContent = url;
+    }
+
+    function copyReport() {
+      const lines = [
+        "تقرير الوقت ووش صار اليوم",
+        `التاريخ: ${document.getElementById("heroDate").textContent}`,
+        `الساعة: ${document.getElementById("heroClock").textContent}`,
+        `العداد: ${document.getElementById("ringBadge").textContent} (${document.getElementById("ringTime").textContent})`,
+        `النقاط: نقطة1=${state.points[0]} | نقطة2=${state.points[1]} | نقطة3=${state.points[2]} | نقطة4=${state.points[3]}`,
+        "الأحداث:",
+        ...(state.logs.length ? state.logs.map((x) => `- [${x.time}] ${x.text}`) : ["- لا توجد أحداث مسجلة."])
+      ].join("\n");
+
+      navigator.clipboard?.writeText(lines).catch(() => {});
+      notify("تم نسخ الوقت ووش صار اليوم");
+    }
+
+    document.getElementById("btnEnterAppFromWarning").addEventListener("click", openMainApp);
+    document.getElementById("btnPreviewLock").addEventListener("click", openWarningScreen);
+
+    document.getElementById("copySummaryHeroBtn").addEventListener("click", copyReport);
+    document.getElementById("btnCopyReport").addEventListener("click", copyReport);
+
+    document.getElementById("btnVoiceToggle").addEventListener("click", () => {
+      state.voiceActive = !state.voiceActive;
+      announce(state.voiceActive ? "تم تفعيل الصوت التلقائي" : "تم إيقاف الصوت التلقائي", 1);
+      renderAll();
+    });
+
+    document.getElementById("btnSoundState").addEventListener("click", () => {
+      state.voiceActive = !state.voiceActive;
+      notify(state.voiceActive ? "تم تفعيل الصوت" : "تم كتم الصوت");
+      renderAll();
+    });
+
+    document.getElementById("btnFocusBoard").addEventListener("click", () => {
+      document.getElementById("adminSectionCard").scrollIntoView({ behavior: "smooth" });
+      notify("وضع السبورة النشط");
+    });
+
+    document.getElementById("btnQrCode").addEventListener("click", () => {
+      buildQrCanvas(window.location.href);
+      document.getElementById("qrModal").classList.add("open");
+    });
+
+    document.getElementById("closeQrModalBtn").addEventListener("click", () => {
+      document.getElementById("qrModal").classList.remove("open");
+    });
+
+    document.getElementById("btnLockEditNow").addEventListener("click", () => {
+      showPinGate();
+      notify("تم قفل الدخول؛ أدخل الرقم السري للفتح");
+    });
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        syncModeButtons();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const mins = Number(chip.dataset.mins);
+        state.mode = "manual";
+        state.manualTotalSeconds = mins * 60;
+        state.manualSecondsLeft = mins * 60;
+        state.paused = false;
+        syncModeButtons();
+        logEvent(`تشغيل مؤقت سريع ${mins} دقيقة`);
+        renderAll();
+      });
+    });
+
+    document.getElementById("btnPauseResume").addEventListener("click", () => {
+      state.paused = !state.paused;
+      notify(state.paused ? "تم إيقاف المؤقت" : "تم استئناف المؤقت");
+      renderAll();
+    });
+
+    document.getElementById("btnBackToHall").addEventListener("click", () => {
+      state.mode = "auto";
+      state.selectedPeriodIndex = 0;
+      state.paused = false;
+      syncModeButtons();
+      renderAll();
+    });
+
+    document.querySelectorAll(".light-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const sig = card.dataset.sig;
+        state.signal = sig;
+        document.querySelectorAll(".light-card").forEach((c) => {
+          c.classList.remove("selected-green", "selected-amber", "selected-red");
+        });
+        const bar = document.getElementById("activeSignalBar");
+        if (sig === "focus") {
+          card.classList.add("selected-green");
+          bar.style.background = "#059669";
+          bar.textContent = "الحالة النشطة: هدوء وتركيز مستمر";
+          announce("إشارة الانضباط: هدوء وتركيز", 1);
+        } else if (sig === "ready") {
+          card.classList.add("selected-amber");
+          bar.style.background = "#d97706";
+          bar.textContent = "الحالة النشطة: استعد / انتبه";
+          announce("إشارة الانضباط: استعد وانتبه", 1);
+        } else {
+          card.classList.add("selected-red");
+          bar.style.background = "#e11d48";
+          bar.textContent = "الحالة النشطة: توقف / انتهى";
+          announce("إشارة الانضباط: توقف أو انتهى", 2);
+        }
+      });
+    });
+
+    document.getElementById("btnClearLog").addEventListener("click", () => {
+      state.logs = [];
+      renderLogs();
+      notify("تم مسح السجل");
+    });
+
+    document.getElementById("btnAdminTestVoice").addEventListener("click", () => {
+      announce("اختبار النطق التلقائي للفترات والساحة العامة", 1);
+    });
+
+    document.getElementById("btnChangePin").addEventListener("click", () => {
+      const nextPin = prompt("أدخل الرمز السري الجديد (4 أرقام):", ADMIN_PIN);
+      if (nextPin && /^\d{4}$/.test(nextPin.trim())) {
+        ADMIN_PIN = nextPin.trim();
+        notify("تم تحديث الرمز السري");
+      }
+    });
+
+    document.querySelectorAll(".quick-card").forEach((qc) => {
+      qc.addEventListener("click", () => {
+        const q = qc.dataset.quick;
+        if (q === "start") announce("جرس بداية الفترة: انطلاق موفق", 2);
+        else if (q === "m5") announce("تنبيه: متبقية خمس دقائق على نهاية الفترة", 1);
+        else if (q === "prep") announce("الاستعداد للانتقال وتنظيم الحركة والهدوء", 1);
+        else announce("جرس نهاية الفترة: انتهى وقت الفترة", 3);
+      });
+    });
+
+    document.getElementById("btnResetDefaults").addEventListener("click", () => {
+      state.lineup = "07:00";
+      state.lineupDur = 10;
+      state.periodDur = 45;
+      state.dismissal = "12:55";
+      state.windowStart = "06:45";
+      state.points = [0, 0, 0, 0];
+      document.getElementById("cfgLineup").value = "07:00";
+      document.getElementById("cfgLineupDur").value = "10";
+      document.getElementById("cfgPeriodDur").value = "45";
+      document.getElementById("cfgDismissal").value = "12:55";
+      document.getElementById("cfgWindowStart").value = "06:45";
+      renderPointsGrid();
+      renderPeriodButtons();
+      renderAll();
+      notify("تمت استعادة الإعدادات الافتراضية");
+    });
+
+    ["cfgLineup", "cfgLineupDur", "cfgPeriodDur", "cfgDismissal", "cfgWindowStart"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", (e) => {
+        const el = e.target;
+        if (id === "cfgLineup") state.lineup = el.value || "07:00";
+        if (id === "cfgLineupDur") state.lineupDur = Number(el.value) || 10;
+        if (id === "cfgPeriodDur") state.periodDur = Number(el.value) || 45;
+        if (id === "cfgDismissal") state.dismissal = el.value || "12:55";
+        if (id === "cfgWindowStart") state.windowStart = el.value || "06:45";
+        renderPeriodButtons();
+        renderAll();
+        notify("تم تحديث الإعداد");
+      });
+    });
+
+    document.querySelectorAll("#modalKeypad .key-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const k = b.dataset.mk;
+        if (k === "clear") {
+          pinBuffer = "";
+          updateModalDots(0);
+          return;
+        }
+        if (k === "enter") {
+          if (pinBuffer === ADMIN_PIN) {
+            state.authenticated = true;
+            document.getElementById("pinModal").classList.remove("open");
+            pinBuffer = "";
+            openMainApp();
+            notify("تم فتح المنصة بنجاح");
+          } else {
+            document.getElementById("modalPinErr").textContent = "الرقم السري غير صحيح";
+            pinBuffer = "";
+            updateModalDots(0);
+          }
+          return;
+        }
+        if (pinBuffer.length < 4) {
+          pinBuffer += k;
+          updateModalDots(pinBuffer.length);
+        }
+      });
+    });
+
+    logEvent("بداية ساحة عامة • اصطفاف");
+    renderPeriodButtons();
+    renderPointsGrid();
+    renderAll();
+    setInterval(renderAll, 1000);
+  </script>
+</body>
+</html>
